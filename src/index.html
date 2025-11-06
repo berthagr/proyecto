@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retro Gaming Website</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="retro-header">
+            <h1>Welcome to RetroOS</h1>
+            <div class="scanline"></div>
+        </header>
+        
+        <main class="content">
+            <div class="window">
+                <div class="window-header">
+                    <span class="window-title">System.exe</span>
+                    <div class="window-buttons">
+                        <span class="minimize">_</span>
+                        <span class="maximize">□</span>
+                        <span class="close">×</span>
+                    </div>
+                </div>
+                <div class="window-content">
+                    <p>Click the button below to start the system</p>
+                    <button id="welcomeButton" class="retro-button">INITIALIZE SYSTEM</button>
+                    <div id="welcomeMessage" class="terminal-text"></div>
+                    <div id="catContainer" class="sprite-container">
+                        <img id="catSprite" class="sprite-image" src="sprites/cat1.gif" alt="Animated cat">
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

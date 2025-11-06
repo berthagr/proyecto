@@ -1,0 +1,178 @@
+/* Retro style CSS with DOS/vintage computer theme */
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+:root {
+    --main-bg-color: #000000;
+    --main-text-color: #00ff00;
+    --window-bg: #000080;
+    --window-border: #c0c0c0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'VT323', monospace;
+}
+
+body {
+    background-color: var(--main-bg-color);
+    color: var(--main-text-color);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.retro-header {
+    text-align: center;
+    margin-bottom: 2rem;
+    position: relative;
+    padding: 20px;
+}
+
+.retro-header h1 {
+    font-size: 3rem;
+    text-shadow: 2px 2px 0px #00aa00;
+    letter-spacing: 2px;
+}
+
+.scanline {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom,
+            rgba(0, 255, 0, 0) 50%,
+            rgba(0, 255, 0, 0.05) 50%);
+    background-size: 100% 4px;
+    pointer-events: none;
+}
+
+.window {
+    background: var(--window-bg);
+    border: 3px solid var(--window-border);
+    border-radius: 5px;
+    margin: 20px auto;
+    max-width: 600px;
+}
+
+.window-header {
+    background: var(--window-border);
+    padding: 5px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.window-title {
+    color: #000;
+    font-weight: bold;
+}
+
+.window-buttons {
+    display: flex;
+    gap: 5px;
+}
+
+.window-buttons span {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    text-align: center;
+    line-height: 20px;
+    background: #fff;
+    border: 1px solid #808080;
+    cursor: pointer;
+}
+
+.window-content {
+    padding: 20px;
+    text-align: center;
+}
+
+.retro-button {
+    background: var(--window-border);
+    border: none;
+    color: #000;
+    padding: 10px 20px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    margin: 20px 0;
+    font-family: 'VT323', monospace;
+    border: 2px solid #808080;
+    box-shadow: 2px 2px 0px #404040;
+}
+
+.retro-button:hover {
+    background: #a0a0a0;
+}
+
+.retro-button:active {
+    transform: translate(2px, 2px);
+    box-shadow: none;
+}
+
+.terminal-text {
+    color: var(--main-text-color);
+    font-size: 1.2rem;
+    min-height: 50px;
+    margin-top: 20px;
+}
+
+.sprite-container {
+    display: none;
+    margin: 20px auto;
+    width: 100px;
+    height: 100px;
+    text-align: center;
+    background-color: lightblue;
+}
+
+.sprite-image {
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+    object-fit: contain;
+
+}
+
+/* Add CRT effect */
+@keyframes flicker {
+    0% {
+        opacity: 0.98;
+    }
+
+    5% {
+        opacity: 0.95;
+    }
+
+    10% {
+        opacity: 0.9;
+    }
+
+    15% {
+        opacity: 0.95;
+    }
+
+    20% {
+        opacity: 1;
+    }
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(ellipse at center, rgba(0, 255, 0, 0.1) 0%, rgba(0, 0, 0, 0.2) 100%);
+    pointer-events: none;
+    animation: flicker 0.15s infinite;
+    z-index: 999;
+}
